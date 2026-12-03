@@ -1,54 +1,54 @@
 (function () {
   'use strict';
 
-  // 经历内容。org 是卡片和左侧的大标题，role 是职位，period 是起止时间，year 显示在卡片角上和右侧时间轴，
-  // pts 是工作内容（几条都行，也可以没有），c1 / c2 是这张卡片的渐变色。
+  // 经历内容。org 是左侧大标题，role 是职位，period 是起止时间，year 显示在右侧时间轴，
+  // desc 是一句话介绍（最多两行），pts 是做了什么（名片式短句），
+  // img 是卷筒上的卡片图片（assets/experience/ 里的文件名，没有就留空），bg 是图片没铺满时露出的底色。
   var ITEMS = [
-    { org: '中南财经政法大学', role: '人工智能 + 会计 · 双学位', period: '2023.09 - 2027.06', year: '2023', c1: '#5b5f6b', c2: '#9aa0ac',
-      pts: [] },
-    { org: 'Simen', role: '前端 · 测试 · 产品', period: '2025.10 起', year: '2025', c1: '#c8553d', c2: '#d9892b',
+    { org: '中南财经政法大学', role: '人工智能 + 会计 · 双学位', period: '2023.09 - 2027.06', year: '2023',
+      img: '', bg: '#e9e5dc', desc: '', pts: [] },
+    { org: 'Simen', role: '前端 · 测试 · 产品', period: '2025.10 起', year: '2025',
+      img: '', bg: '#d9d4c8', desc: '面向普通人的桌面 Agent',
       pts: [
-        '产品：面向普通人的桌面 Agent，可完成文件、图片等日常工作操作',
-        '前端：参与产品界面设计',
-        '测试：功能测试与体验反馈',
-        '产品：从用户视角提出改进方向，提升使用意愿',
-        '飞书捷径：将外部 API 封装为可在飞书内直接调用的工具并自行上架，覆盖图片转 PDF、文案生成、视频生成等'
+        '参与产品前端设计',
+        '开展功能测试，反馈体验问题',
+        '提出产品优化建议',
+        '开发并上架飞书捷径，接入图片转 PDF、文案与视频生成等能力'
       ] },
-    { org: 'OnlineClaw', role: '产品 · 测试', period: '2026 年初', year: '2026', c1: '#2f6f8f', c2: '#3fa7a7',
+    { org: 'OnlineClaw', role: '产品 · 测试', period: '2026 年初', year: '2026',
+      img: '', bg: '#d9d4c8', desc: '对标 OpenClaw 的云端 Agent',
       pts: [
-        '产品：对标 OpenClaw 的云端 Agent，可接管电脑并处理完整工作任务',
-        '全量测试：覆盖产品各项功能',
-        '产品迭代：依据用户使用路径，优化页面与整体架构',
-        '结果：上线后产生收入；因热度消退、大厂入局，项目终止'
+        '全量功能测试',
+        '基于用户使用路径，迭代页面与产品架构',
+        '产品上线并产生收入，后因大厂入局停止运营'
       ] },
-    { org: 'ViceMe', role: '产品 · 增长', period: '至 2026.06', year: '2026', c1: '#6a4fb3', c2: '#d06aa8',
+    { org: 'ViceMe', role: '产品 · 增长', period: '至 2026.06', year: '2026',
+      img: '', bg: '#d9d4c8', desc: '覆盖工作与生活的 AI 助手',
       pts: [
-        '产品：覆盖工作与生活的 AI 助手，按行业深挖从业者的 Agent 使用场景',
-        '房产中介场景：接入各类 App、建立日程，客户看房时主动建联，约定沟通与看房时间，跟进至成交',
-        '牙医场景：接入预约类 App，病人预约或寻找医生时 Agent 及时介入并约定时间',
-        '产品完善：以产品经理视角打磨产品',
-        '海外增长：在 Twitter、TikTok、Reddit 发布内容获取用户',
-        '网红合作：对接海外博主，建立合作并为产品宣传'
+        '以产品经理视角完善产品',
+        '按行业设计 Agent 使用场景，如房产中介、牙医',
+        '在 Twitter、TikTok、Reddit 运营内容，获取用户',
+        '对接海外博主，达成合作并推广产品'
       ] },
-    { org: 'ViralKey', role: '产品 · 增长 · 小团队创业', period: '2026.07 - 2026.08', year: '2026', c1: '#b0414f', c2: '#e0825f',
+    { org: 'ViralKey', role: '产品 · 增长 · 小团队创业', period: '2026.07 - 2026.08', year: '2026',
+      img: '', bg: '#d9d4c8', desc: '面向海外市场的视频模板站',
       pts: [
-        '产品：面向海外市场的视频模板站',
-        '模板体系：自写整套提示词，分视频音乐、音乐 MV 等类别，各类下设 Y2K、美式街头、港风、日系、韩女风等预设风格',
-        '前期调研：市场调研、竞品调研',
-        'SEO：设计页面布局，布局关键词与长尾词，提升自然搜索排名',
-        '推广：联系海外网红合作，投放 Google、Meta 广告'
+        '用提示词工程制作视频音乐、音乐 MV 模板，涵盖 Y2K、美式街头、港风、日系、韩女风',
+        '参与市场调研与竞品调研',
+        '开展 SEO 调研，设计页面布局，布局关键词与长尾词',
+        '联系海外网红合作，投放 Google、Meta 广告'
       ] },
-    { org: 'OpenDev', role: 'COO · 黑客松生态运营 · 兼职', period: '2026.06 - 至今', year: '2026', c1: '#2f7d57', c2: '#7fae45',
+    { org: 'OpenDev', role: 'COO · 黑客松生态运营 · 兼职', period: '2026.06 - 至今', year: '2026',
+      img: '', bg: '#d9d4c8', desc: '为国内大厂与企业提供 AI 算力',
       pts: [
-        '公司：向国内大厂与企业提供 AI 算力支持',
-        '工作内容：推动黑客松算力赞助合作，促成转化'
+        '对接黑客松活动，推动算力赞助合作并促成转化'
       ] },
-    { org: '星穹方舟', role: '新媒体运营 · 产品与用户桥梁', period: '2026.09 - 2026.12', year: '2026', c1: '#2b4fb3', c2: '#5fa8e8',
+    { org: '星穹方舟', role: '新媒体运营', period: '2026.09 - 2026.12', year: '2026',
+      img: '', bg: '#d9d4c8', desc: 'AI 智能眼镜与智能戒指硬件公司',
       pts: [
-        '公司：AI 智能眼镜、智能戒指硬件',
-        '新媒体运营：发布帖子，招募用户，宣传公司',
-        '对接协调：连接工厂、技术与客户',
-        '产品迭代：推动产品完善'
+        '发布帖子，招募用户，宣传公司',
+        '对接工厂、技术与客户',
+        '推动产品迭代'
       ] }
   ];
 
@@ -57,7 +57,6 @@
   var MAIL_HOST = 'gmail.com';
   var WECHAT = 'yeeboo1823';
 
-  var STEP_VH = 0.42;                       // 与 CSS 里 .rtrack 的 42svh 保持一致
   var TH_CLOSED = 74 * Math.PI / 180;       // 静止时折痕合拢的角度
   var TH_OPEN = 5 * Math.PI / 180;          // 滚得快时折痕打开的角度
 
@@ -74,6 +73,7 @@
   var rdOrg = rd.querySelector('.rd__org');
   var rdRole = rd.querySelector('.rd__role');
   var rdPeriod = rd.querySelector('.rd__period');
+  var rdDesc = rd.querySelector('.rd__desc');
   var rdPts = rd.querySelector('.rd__pts');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -82,47 +82,25 @@
 
   track.style.setProperty('--n', N);
 
-  // 吸附点：滚动停下后，浏览器会把页面吸到最近的一段经历上
-  ITEMS.forEach(function (_, i) {
-    var s = document.createElement('div');
-    s.className = 'rsnap';
-    s.setAttribute('aria-hidden', 'true');
-    s.style.top = 'calc(' + i + ' * ' + (STEP_VH * 100) + 'svh)';
-    track.appendChild(s);
-  });
-
   // 卡片和折痕
   var cards = [];
   var pleats = [];
-  ITEMS.forEach(function (it, i) {
+  ITEMS.forEach(function (it) {
     var el = document.createElement('div');
     el.className = 'pc';
-    el.style.setProperty('--c1', it.c1);
-    el.style.setProperty('--c2', it.c2);
+    el.style.setProperty('--bg', it.bg);
     el.setAttribute('aria-hidden', 'true');
-    var top = document.createElement('div');
-    top.className = 'pc__top';
-    var num = document.createElement('span');
-    num.className = 'pc__num';
-    num.textContent = pad(i + 1);
-    var yr = document.createElement('span');
-    yr.className = 'pc__year';
-    yr.textContent = it.year;
-    top.appendChild(num);
-    top.appendChild(yr);
-    var bot = document.createElement('div');
-    var org = document.createElement('p');
-    org.className = 'pc__org';
-    org.textContent = it.org;
-    var role = document.createElement('p');
-    role.className = 'pc__role';
-    role.textContent = it.role;
-    bot.appendChild(org);
-    bot.appendChild(role);
-    el.appendChild(top);
-    el.appendChild(bot);
+    if (it.img) {
+      var im = document.createElement('img');
+      im.className = 'pc__img';
+      im.src = 'assets/experience/' + it.img;
+      im.alt = '';
+      im.decoding = 'async';
+      im.draggable = false;
+      el.appendChild(im);
+    }
     drum.appendChild(el);
-    cards.push({ el: el, shown: true });
+    cards.push({ el: el, shown: true, w: 0 });
   });
   for (var j = 0; j < N - 1; j++) {
     var pair = [];
@@ -130,8 +108,9 @@
       var pe = document.createElement('div');
       pe.className = 'pl';
       pe.setAttribute('aria-hidden', 'true');
+      pe.style.setProperty('--bg', ITEMS[j + k].bg);
       drum.appendChild(pe);
-      pair.push({ el: pe, shown: true });
+      pair.push({ el: pe, shown: true, w: 0 });
     }
     pleats.push(pair);
   }
@@ -163,18 +142,22 @@
   // ---------- 几何 ----------
   // 纸带绕在一个横轴的圆筒上。卡片是平的，两端都落在圆筒表面；
   // 相邻两张卡片之间是一道“屋脊”折痕：两块长 PL 的纸，从圆筒表面向外鼓起再落回去。
-  var CW = 280, CH = 160, PL = 35, R = 350, dAc = 0.46;
+  var CW = 190, CH = 230, PL = 50, R = 500, dAc = 0.46;
+  var PW = 0.58;                                   // 折痕纸比卡片窄
+  var wide = window.matchMedia('(max-width: 56rem)');
 
   function measure() {
     var r = scene.getBoundingClientRect();
-    CW = Math.min(r.width * 0.82, 300);
-    CH = CW * 0.58;
-    PL = CH * 0.22;
+    var asp = wide.matches ? 0.62 : 1.2;             // 卡片高 / 宽：桌面竖版海报，窄屏横版
+    var hFrac = wide.matches ? 0.62 : 0.38;
+    CH = Math.min(r.height * hFrac, r.width * 0.84 * asp, 360);
+    CW = CH / asp;
+    PL = CH * 0.2;
     R = CH * 2.2;
     dAc = 2 * Math.asin(CH / (2 * R));
     drum.style.setProperty('--cw', CW + 'px');
-    cards.forEach(function (c) { c.el.style.width = CW + 'px'; c.el.style.height = CH + 'px'; });
-    pleats.forEach(function (p) { p.forEach(function (q) { q.el.style.width = CW + 'px'; q.el.style.height = PL + 'px'; }); });
+    cards.forEach(function (c) { c.w = CW; c.el.style.width = CW + 'px'; c.el.style.height = CH + 'px'; });
+    pleats.forEach(function (p) { p.forEach(function (q) { q.w = CW * PW; q.el.style.width = q.w + 'px'; q.el.style.height = PL + 'px'; }); });
   }
 
   function put(obj, A, B, baseLen, shade) {
@@ -182,7 +165,7 @@
     var dz = B.z - A.z;
     var a = Math.atan2(dz, dy);
     var len = Math.sqrt(dy * dy + dz * dz);
-    obj.el.style.transform = 'translate3d(' + (-CW / 2).toFixed(2) + 'px,' + A.y.toFixed(2) + 'px,' + A.z.toFixed(2) + 'px) rotateX(' + a.toFixed(4) + 'rad) scaleY(' + (len / baseLen).toFixed(4) + ')';
+    obj.el.style.transform = 'translate3d(' + (-obj.w / 2).toFixed(2) + 'px,' + A.y.toFixed(2) + 'px,' + A.z.toFixed(2) + 'px) rotateX(' + a.toFixed(4) + 'rad) scaleY(' + (len / baseLen).toFixed(4) + ')';
     obj.el.style.setProperty('--sh', shade.toFixed(3));
     return a;
   }
@@ -250,6 +233,7 @@
     rdRole.textContent = it.role;
     rdRole.hidden = !it.role;
     rdPeriod.textContent = it.period;
+    rdDesc.textContent = it.desc || '';
     rdPts.textContent = '';
     it.pts.forEach(function (t) {
       var li = document.createElement('li');

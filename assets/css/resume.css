@@ -2,18 +2,6 @@
 
 .block--resume { padding: 0; }
 
-/* 滚动停下后，页面吸附到最近的一段经历。只用 proximity，不影响页面其他地方 */
-html { scroll-snap-type: y proximity; }
-.rsnap {
-  position: absolute;
-  left: 0;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  pointer-events: none;
-  scroll-snap-align: start;
-}
-
 /* 轨道：高度 = 一屏 + (段数-1) × 42svh，由 JS 写入 --n。滚过这段距离，卷筒转完一圈 */
 .rtrack { position: relative; height: calc(100svh + (var(--n, 5) - 1) * 42svh); }
 
@@ -30,7 +18,7 @@ html { scroll-snap-type: y proximity; }
 .rpin .block__head { margin: 0; }
 
 .rgrid {
-  --sh: min(36rem, 62svh);
+  --sh: min(40rem, 68svh);
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 22rem) minmax(0, 14rem);
   gap: 2rem;
@@ -38,8 +26,8 @@ html { scroll-snap-type: y proximity; }
   height: var(--sh);
 }
 
-/* 左：当前经历 */
-.rd { align-self: center; }
+/* 左：当前经历。从固定高度顶起，大标题、小字、条目的位置在每一页都一样 */
+.rd { align-self: start; padding-top: 12%; }
 .rd.is-in { animation: rd-in .45s cubic-bezier(.2, .7, .2, 1); }
 @keyframes rd-in { from { opacity: 0; transform: translateY(.75rem); } }
 .rd__idx {
@@ -62,6 +50,14 @@ html { scroll-snap-type: y proximity; }
   font-size: .8125rem;
   color: var(--muted);
 }
+.rd__desc {
+  margin: 1rem 0 0;
+  max-width: 30rem;
+  min-height: 1.6em;
+  color: var(--fg);
+  font-size: .9375rem;
+  line-height: 1.6;
+}
 .rd__pts {
   margin: 1.5rem 0 0;
   padding: 0;
@@ -75,13 +71,11 @@ html { scroll-snap-type: y proximity; }
 }
 .rd__pts li { position: relative; padding-left: 1.1rem; }
 .rd__pts li::before {
-  content: "";
+  content: "–";
   position: absolute;
   left: 0;
-  top: .72em;
-  width: .4rem;
-  height: 1px;
-  background: var(--accent);
+  top: 0;
+  color: var(--accent);
 }
 
 /* 中：卷筒 */
@@ -125,36 +119,34 @@ html { scroll-snap-type: y proximity; }
 }
 
 .pc {
-  --c1: #c8553d;
-  --c2: #e9a23b;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  --bg: #d9d4c8;
   box-sizing: border-box;
-  padding: 1.15em 1.25em;
-  border-radius: .8em;
+  border-radius: .35rem;
   overflow: hidden;
-  background: linear-gradient(150deg, var(--c1), var(--c2));
-  color: #fff;
-  font-size: calc(var(--cw, 300px) / 18);
+  background: var(--bg);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
-.pc__top { display: flex; justify-content: space-between; align-items: flex-start; }
-.pc__num { font-size: 3.4em; font-weight: 700; line-height: .9; letter-spacing: -.05em; opacity: .92; }
-.pc__year { font-family: var(--font-mono); font-size: .75em; letter-spacing: .06em; opacity: .85; }
-.pc__org { margin: 0; font-size: 1.5em; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
-.pc__role { margin: .3em 0 0; font-size: .9em; opacity: .88; }
-
-.pl {
-  background:
-    linear-gradient(to bottom, rgba(255, 255, 255, .35), rgba(0, 0, 0, .06)),
-    #e6e1d5;
+.pc__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
 }
-:root[data-theme="dark"] .pl {
-  background:
-    linear-gradient(to bottom, rgba(255, 255, 255, .08), rgba(0, 0, 0, .12)),
-    #2d2d32;
+
+/* 折痕：用相邻卡片的颜色，叠一层明暗，看起来就是同一张纸折出来的 */
+.pl {
+  --bg: #ddd8cc;
+  background: var(--bg);
+}
+.pl::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, .22), rgba(0, 0, 0, .1));
+  pointer-events: none;
 }
 
 /* 右：时间轴 */
@@ -234,6 +226,7 @@ html { scroll-snap-type: y proximity; }
     align-items: stretch;
   }
   .rscene { order: 1; height: min(19rem, 30svh); }
+  .rd__desc { margin-top: .6rem; font-size: .875rem; }
   .rright { order: 2; }
   .rd { order: 3; }
   .rd__idx { margin-bottom: .5rem; }
@@ -266,7 +259,6 @@ html { scroll-snap-type: y proximity; }
 /* 屏幕太矮时不固定画面，改成普通排版，靠时间轴和横滑切换 */
 @media (max-height: 619px) {
   .rtrack { height: auto; }
-  .rsnap { display: none; }
   .rpin { position: static; height: auto; padding: 2rem 0; }
   .rgrid { --sh: 30rem; }
   .rscene { height: min(20rem, 70svh); }
