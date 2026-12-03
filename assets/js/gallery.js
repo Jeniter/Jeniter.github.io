@@ -97,6 +97,7 @@
       var k = Math.abs(i - cur);
       d.className = k === 0 ? 'is-on' : k === 1 ? '' : k === 2 ? 'is-near' : k === 3 ? 'is-far' : 'is-gone';
     });
+    showLikes(false);
   }
 
   // 新照片从来向的一侧以圆盘漫开；边缘的起伏由 SVG 位移滤镜给出，振幅中间大、两头归零
@@ -180,19 +181,22 @@
     dots.push(d);
   });
 
-  setLayer(shot, PHOTOS[0].src);
-  layout();
-  caption();
-
-  // 点赞：每点一下加一，不会取消；数字存在这个浏览器里，刷新后还在。
-  // 双击照片也算一下，并冒出一个大爱心。
-  var KEY = 'photowall-likes';
-  var likes = 0;
-  try { likes = parseInt(localStorage.getItem(KEY), 10) || 0; } catch (e) {}
+  // 点赞：每张照片各算各的，每个人对每张照片只能赞一次，赞过不能取消。
+  // 赞过的记在这个浏览器里，用图片路径当 key，以后调整照片顺序也不会串。
+  // 双击照片也算一次，并冒出一个大爱心（已经赞过的只冒爱心，不再加）。
+  var LIKED_KEY = 'photowall-liked';
+  var liked = {};
+  try {
+    localStorage.removeItem('photowall-likes');   // 旧版的总计数，不再使用
+    var saved = JSON.parse(localStorage.getItem(LIKED_KEY));
+    if (saved && typeof saved === 'object' && !Array.isArray(saved)) liked = saved;
+  } catch (e) {}
 
   function showLikes(bump) {
-    igLikes.textContent = likes.toLocaleString('en-US');
-    igLike.classList.toggle('is-liked', likes > 0);
+    var on = !!liked[PHOTOS[cur].src];
+    igLikes.textContent = on ? '1' : '0';       // 没有后端，每个访客只看得到自己这一票
+    igLike.classList.toggle('is-liked', on);
+    igLike.setAttribute('aria-pressed', on ? 'true' : 'false');
     if (!bump) return;
     igLikes.classList.remove('bump');
     igLike.classList.remove('pop');
@@ -201,12 +205,14 @@
     igLike.classList.add('pop');
   }
   function addLike() {
-    likes += 1;
-    try { localStorage.setItem(KEY, String(likes)); } catch (e) {}
+    var src = PHOTOS[cur].src;
+    if (liked[src]) return;
+    liked[src] = 1;
+    try { localStorage.setItem(LIKED_KEY, JSON.stringify(liked)); } catch (e) {}
     showLikes(true);
   }
   igLike.addEventListener('click', addLike);
-  igMedia.addEventListener('dblclick', function (e) {
+  igMedia.addEventListener('dblclick', function () {
     addLike();
     var h = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     h.setAttribute('viewBox', '0 0 24 24');
@@ -215,7 +221,10 @@
     igMedia.appendChild(h);
     setTimeout(function () { h.remove(); }, 900);
   });
-  showLikes(false);
+
+  setLayer(shot, PHOTOS[0].src);
+  layout();
+  caption();
 
   // 状态栏时间
   function tick() {

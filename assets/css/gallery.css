@@ -277,7 +277,7 @@
   cursor: pointer;
 }
 .ig__like:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-.ig__like.is-liked { color: #ed4956; }
+.ig__like.is-liked { color: #ed4956; cursor: default; }
 .ig__like.is-liked svg { fill: currentColor; }
 .ig__like.pop svg { animation: like-pop .35s ease; }
 @keyframes like-pop { 40% { transform: scale(1.3); } }
