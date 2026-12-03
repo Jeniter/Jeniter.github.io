@@ -233,7 +233,7 @@ html { scroll-snap-type: y proximity; }
     height: auto;
     align-items: stretch;
   }
-  .rscene { order: 1; height: min(19rem, 34svh); }
+  .rscene { order: 1; height: min(19rem, 30svh); }
   .rright { order: 2; }
   .rd { order: 3; }
   .rd__idx { margin-bottom: .5rem; }
