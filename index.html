@@ -7,6 +7,7 @@
   <meta name="description" content="Amaretto. 的个人网站">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌰</text></svg>">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/gallery.css">
 </head>
 <body>
   <header class="site-header">
@@ -21,6 +22,46 @@
       <p class="lead">这里还在一点一点长出来。</p>
     </section>
 
+    <section class="block block--gallery" id="gallery">
+      <div class="block__head">
+        <p class="eyebrow">Gallery</p>
+        <h2>照片墙</h2>
+      </div>
+
+      <div class="stage">
+        <div class="rig" id="rig" tabindex="0" role="group" aria-roledescription="carousel" aria-label="照片墙，左右方向键切换">
+          <div class="halo" aria-hidden="true"></div>
+          <!-- 两侧卡片由 gallery.js 插在这里 -->
+          <div class="phone" aria-hidden="true">
+            <div class="screen">
+              <img class="shot" alt="" draggable="false">
+              <div class="disc-wrap"><img class="disc" alt="" draggable="false"></div>
+              <span class="island"></span>
+              <span class="status"></span>
+              <span class="home"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="caption">
+          <button class="caption__btn" id="cap-prev" type="button" aria-label="上一张">‹</button>
+          <div class="caption__text" aria-live="polite">
+            <strong class="caption__title" id="cap-title"></strong>
+            <span class="caption__sub" id="cap-sub"></span>
+            <span class="caption__num" id="cap-num"></span>
+          </div>
+          <button class="caption__btn" id="cap-next" type="button" aria-label="下一张">›</button>
+        </div>
+      </div>
+
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <filter id="liquid" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.02 0.014" numOctaves="2" seed="4" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+      </svg>
+    </section>
+
     <!-- 新的设计区块从这里往下加，每个区块一个 <section class="block block--名字"> -->
   </main>
 
@@ -30,5 +71,6 @@
   </footer>
 
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/gallery.js"></script>
 </body>
 </html>

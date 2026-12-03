@@ -1,0 +1,217 @@
+/* 照片墙：手机 + 两侧卡片叠。切换时新照片以液态圆盘从来向一侧漫开，光晕随照片变色 */
+
+@property --halo {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #d8cdbd;
+}
+
+.block__head { margin-bottom: 2.5rem; }
+.block__head h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -.03em;
+}
+
+.stage {
+  container-type: inline-size;
+  overflow-x: clip;
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+/* 所有尺寸都用 --u（舞台宽度的 1%）换算，窄屏只需放大 --k */
+.rig {
+  --k: 1;
+  --u: calc(var(--k) * 1cqw);
+  --ease: cubic-bezier(.65, 0, .2, 1);
+  position: relative;
+  height: calc(var(--u) * 42);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+  transition: --halo .9s var(--ease);
+}
+.rig:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: var(--radius);
+}
+
+/* 光晕 */
+.halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(calc(var(--u) * 72), 100cqw);
+  height: min(calc(var(--u) * 46), 100cqw);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--halo) 62%, transparent), transparent);
+  filter: blur(calc(var(--u) * 2.2));
+  z-index: 0;
+}
+:root[data-theme="dark"] .halo {
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--halo) 42%, transparent), transparent);
+}
+
+/* 手机 */
+.phone {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--u) * 17.6);
+  aspect-ratio: 1 / 2.07;
+  transform: translate(-50%, -50%);
+  padding: calc(var(--u) * .5);
+  border-radius: calc(var(--u) * 3.2);
+  background: linear-gradient(145deg, #2d2d33, #0e0e10);
+  box-shadow:
+    0 0 0 calc(var(--u) * .14) #4b4b53,
+    0 calc(var(--u) * 2.4) calc(var(--u) * 5) calc(var(--u) * -1) rgba(0, 0, 0, .45);
+  z-index: 10;
+}
+.screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--u) * 2.75);
+  overflow: hidden;
+  background: #000;
+  isolation: isolate;
+}
+.shot,
+.disc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-user-drag: none;
+}
+.disc { clip-path: circle(0% at 50% 50%); }
+/* 液态边缘：切换期间才给外层套位移滤镜，边缘和画面一起轻微起伏 */
+.disc-wrap { position: absolute; inset: 0; }
+.disc-wrap.is-liquid { filter: url(#liquid); }
+.island {
+  position: absolute;
+  top: 2.2%;
+  left: 50%;
+  width: 32%;
+  height: 3.1%;
+  transform: translateX(-50%);
+  border-radius: 99px;
+  background: #000;
+  z-index: 5;
+}
+.status {
+  position: absolute;
+  top: 2.5%;
+  left: 10%;
+  z-index: 5;
+  color: #fff;
+  font: 600 calc(var(--u) * .8) / 1 var(--font-sans);
+  text-shadow: 0 0 6px rgba(0, 0, 0, .35);
+}
+.home {
+  position: absolute;
+  bottom: 1.5%;
+  left: 50%;
+  width: 34%;
+  height: calc(var(--u) * .32);
+  transform: translateX(-50%);
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .85);
+  z-index: 5;
+}
+
+/* 两侧卡片：默认躲在手机后面，按相对位置 data-o 滑出 */
+.card {
+  --x: 0;
+  --s: .6;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--u) * 12.4);
+  height: calc(var(--u) * 28);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--u) * .9);
+  overflow: hidden;
+  background: var(--line);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transform: translate(-50%, -50%) translateX(calc(var(--u) * var(--x))) scale(var(--s));
+  transition: transform .8s var(--ease), opacity .6s var(--ease);
+  box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 2.4) rgba(0, 0, 0, .18);
+}
+.card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.card[data-o="-1"] { --x: -14.2; --s: 1;    opacity: 1;   z-index: 4; pointer-events: auto; }
+.card[data-o="-2"] { --x: -25.2; --s: .91;  opacity: .95; z-index: 3; pointer-events: auto; }
+.card[data-o="-3"] { --x: -36;   --s: .835; opacity: .85; z-index: 2; pointer-events: auto; }
+.card[data-o="1"]  { --x: 14.2;  --s: 1;    opacity: 1;   z-index: 4; pointer-events: auto; }
+.card[data-o="2"]  { --x: 25.2;  --s: .91;  opacity: .95; z-index: 3; pointer-events: auto; }
+.card[data-o="3"]  { --x: 36;    --s: .835; opacity: .85; z-index: 2; pointer-events: auto; }
+/* 再往外一格：只淡出，不乱飞，保证翻页时卡片是顺着队伍进出 */
+.card[data-o="-4"] { --x: -45; --s: .78; }
+.card[data-o="4"]  { --x: 45;  --s: .78; }
+
+/* 说明文字 */
+.caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+.caption__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .15rem;
+  min-width: 11rem;
+  text-align: center;
+}
+.caption__title { font-size: 1rem; letter-spacing: -.01em; }
+.caption__sub { font-size: .875rem; color: var(--muted); }
+.caption__num {
+  margin-top: .35rem;
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  letter-spacing: .08em;
+  color: var(--muted);
+}
+.caption__btn {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--fg);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: border-color .2s ease, color .2s ease;
+}
+.caption__btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* 窄屏：整体放大，只留两侧各两张 */
+@container (max-width: 720px) {
+  .rig { --k: 2; }
+  .card[data-o="-3"], .card[data-o="3"] { opacity: 0; pointer-events: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+}
