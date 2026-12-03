@@ -1,0 +1,277 @@
+/* 简历：纸带卷筒。页面固定住，滚动驱动卷筒转动；右边时间轴，左边是当前经历的内容 */
+
+.block--resume { padding: 0; }
+
+/* 滚动停下后，页面吸附到最近的一段经历。只用 proximity，不影响页面其他地方 */
+html { scroll-snap-type: y proximity; }
+.rsnap {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  scroll-snap-align: start;
+}
+
+/* 轨道：高度 = 一屏 + (段数-1) × 42svh，由 JS 写入 --n。滚过这段距离，卷筒转完一圈 */
+.rtrack { position: relative; height: calc(100svh + (var(--n, 5) - 1) * 42svh); }
+
+.rpin {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2rem;
+  height: 100svh;
+  padding: 2rem 0;
+}
+.rpin .block__head { margin: 0; }
+
+.rgrid {
+  --sh: min(36rem, 62svh);
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 22rem) minmax(0, 14rem);
+  gap: 2rem;
+  align-items: center;
+  height: var(--sh);
+}
+
+/* 左：当前经历 */
+.rd { align-self: center; }
+.rd.is-in { animation: rd-in .45s cubic-bezier(.2, .7, .2, 1); }
+@keyframes rd-in { from { opacity: 0; transform: translateY(.75rem); } }
+.rd__idx {
+  margin: 0 0 1rem;
+  font-family: var(--font-mono);
+  font-size: .8125rem;
+  letter-spacing: .08em;
+  color: var(--muted);
+}
+.rd__org {
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.15;
+  letter-spacing: -.03em;
+}
+.rd__role { margin: .5rem 0 0; font-size: 1.0625rem; }
+.rd__period {
+  margin: .25rem 0 0;
+  font-family: var(--font-mono);
+  font-size: .8125rem;
+  color: var(--muted);
+}
+.rd__pts {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: .75rem;
+  max-width: 34rem;
+  color: var(--muted);
+  font-size: .9375rem;
+  line-height: 1.65;
+}
+.rd__pts li { position: relative; padding-left: 1.1rem; }
+.rd__pts li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .72em;
+  width: .4rem;
+  height: 1px;
+  background: var(--accent);
+}
+
+/* 中：卷筒 */
+.rscene {
+  position: relative;
+  height: 100%;
+  perspective: 1100px;
+  outline: none;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 13%, #000 87%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 13%, #000 87%, transparent);
+}
+.rscene.is-drag { cursor: grabbing; }
+.rscene:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius); }
+.rdrum {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+/* 卡片和折纸：原点放在左上角，位置和朝向全由 JS 写入 */
+.pc,
+.pl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+.pc::after,
+.pl::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: var(--sh, 0);
+  pointer-events: none;
+}
+
+.pc {
+  --c1: #c8553d;
+  --c2: #e9a23b;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding: 1.15em 1.25em;
+  border-radius: .8em;
+  overflow: hidden;
+  background: linear-gradient(150deg, var(--c1), var(--c2));
+  color: #fff;
+  font-size: calc(var(--cw, 300px) / 18);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.pc__top { display: flex; justify-content: space-between; align-items: flex-start; }
+.pc__num { font-size: 3.4em; font-weight: 700; line-height: .9; letter-spacing: -.05em; opacity: .92; }
+.pc__year { font-family: var(--font-mono); font-size: .75em; letter-spacing: .06em; opacity: .85; }
+.pc__org { margin: 0; font-size: 1.5em; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
+.pc__role { margin: .3em 0 0; font-size: .9em; opacity: .88; }
+
+.pl {
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, .35), rgba(0, 0, 0, .06)),
+    #e6e1d5;
+}
+:root[data-theme="dark"] .pl {
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, .08), rgba(0, 0, 0, .12)),
+    #2d2d32;
+}
+
+/* 右：时间轴 */
+.tl { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.tl li { border-bottom: 1px solid var(--line); }
+.tl__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+  gap: .5rem;
+  align-items: baseline;
+  width: 100%;
+  padding: .7rem 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: .875rem;
+  text-align: left;
+  cursor: pointer;
+  transition: color .2s ease, padding .3s cubic-bezier(.2, .7, .2, 1);
+}
+.tl__item:hover { color: var(--fg); }
+.tl__item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.tl__item.is-on { padding-left: .75rem; color: var(--fg); font-weight: 600; }
+.tl__item.is-on::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .5rem;
+  bottom: .5rem;
+  width: 2px;
+  background: var(--accent);
+}
+.tl__n,
+.tl__y { font-family: var(--font-mono); font-size: .75rem; font-weight: 400; opacity: .75; }
+.tl__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 联系方式：放在卷筒走完之后 */
+.rfoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.5rem;
+  padding: 2.5rem 0 1rem;
+  border-top: 1px solid var(--line);
+}
+.rfoot__label { margin: 0; font-family: var(--font-mono); font-size: .8125rem; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+.rfoot a,
+.rfoot button {
+  display: inline-flex;
+  gap: .6rem;
+  align-items: baseline;
+  padding: .45rem .9rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: .9375rem;
+  cursor: pointer;
+  transition: border-color .2s ease, color .2s ease;
+}
+.rfoot a:hover,
+.rfoot button:hover { border-color: var(--accent); color: var(--accent); }
+.rfoot small { color: var(--muted); font-size: .75rem; }
+
+/* 窄屏：卷筒在上，时间轴变成横排，内容在下 */
+@media (max-width: 56rem) {
+  .rpin { gap: 1rem; padding: 1.25rem 0; justify-content: flex-start; }
+  .rgrid {
+    --sh: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: 1rem;
+    height: auto;
+    align-items: stretch;
+  }
+  .rscene { order: 1; height: min(19rem, 34svh); }
+  .rright { order: 2; }
+  .rd { order: 3; }
+  .rd__idx { margin-bottom: .5rem; }
+  .rd__org { font-size: 1.5rem; }
+  .rd__pts { margin-top: .9rem; gap: .5rem; font-size: .875rem; line-height: 1.55; }
+
+  .tl {
+    display: flex;
+    gap: .5rem;
+    overflow-x: auto;
+    padding-bottom: .25rem;
+    border: 0;
+    scrollbar-width: none;
+  }
+  .tl::-webkit-scrollbar { display: none; }
+  .tl li { flex: none; border: 0; }
+  .tl__item {
+    display: flex;
+    gap: .5rem;
+    width: auto;
+    padding: .35rem .8rem;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+  }
+  .tl__item.is-on { padding-left: .8rem; border-color: var(--accent); }
+  .tl__item.is-on::before { display: none; }
+  .tl__y { display: none; }
+}
+
+/* 屏幕太矮时不固定画面，改成普通排版，靠时间轴和横滑切换 */
+@media (max-height: 619px) {
+  .rtrack { height: auto; }
+  .rsnap { display: none; }
+  .rpin { position: static; height: auto; padding: 2rem 0; }
+  .rgrid { --sh: 30rem; }
+  .rscene { height: min(20rem, 70svh); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rd.is-in { animation: none; }
+}

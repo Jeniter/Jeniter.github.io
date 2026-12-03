@@ -8,6 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌰</text></svg>">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/gallery.css">
+  <link rel="stylesheet" href="assets/css/resume.css">
 </head>
 <body>
   <header class="site-header">
@@ -85,6 +86,41 @@
       </svg>
     </section>
 
+    <section class="block block--resume" id="resume" aria-label="简历">
+      <div class="rtrack" id="rtrack">
+        <div class="rpin">
+          <div class="block__head">
+            <p class="eyebrow">Resume</p>
+            <h2>简历</h2>
+          </div>
+
+          <div class="rgrid">
+            <div class="rd" id="rd">
+              <p class="rd__idx"></p>
+              <h3 class="rd__org"></h3>
+              <p class="rd__role"></p>
+              <p class="rd__period"></p>
+              <ul class="rd__pts"></ul>
+            </div>
+
+            <div class="rscene" id="rscene" tabindex="0" role="group" aria-label="经历卷筒，上下方向键切换">
+              <div class="rdrum" id="rdrum"></div>
+            </div>
+
+            <div class="rright">
+              <ol class="tl" id="tl" aria-label="经历时间轴"></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rfoot">
+        <p class="rfoot__label">Contact</p>
+        <a id="r-mail" href="#">邮箱 <small></small></a>
+        <button id="r-wx" type="button" aria-label="复制微信号">微信 <small></small></button>
+      </div>
+    </section>
+
     <!-- 新的设计区块从这里往下加，每个区块一个 <section class="block block--名字"> -->
   </main>
 
@@ -95,5 +131,6 @@
 
   <script src="assets/js/main.js"></script>
   <script src="assets/js/gallery.js"></script>
+  <script src="assets/js/resume.js"></script>
 </body>
 </html>
