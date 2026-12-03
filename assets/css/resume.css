@@ -20,7 +20,7 @@
 .rgrid {
   --sh: min(40rem, 68svh);
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 22rem) minmax(0, 14rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem) minmax(0, 14rem);
   gap: 2rem;
   align-items: center;
   height: var(--sh);

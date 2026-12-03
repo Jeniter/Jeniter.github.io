@@ -8,7 +8,7 @@
     { org: '中南财经政法大学', role: '人工智能 + 会计 · 双学位', period: '2023.09 - 2027.06', year: '2023',
       img: '', bg: '#e9e5dc', desc: '', pts: [] },
     { org: 'Simen', role: '前端 · 测试 · 产品', period: '2025.10 起', year: '2025',
-      img: '', bg: '#d9d4c8', desc: '面向普通人的桌面 Agent',
+      img: 'simen.jpg', bg: '#efefef', desc: '面向普通人的桌面 Agent',
       pts: [
         '参与产品前端设计',
         '开展功能测试，反馈体验问题',
@@ -16,14 +16,14 @@
         '开发并上架飞书捷径，接入图片转 PDF、文案与视频生成等能力'
       ] },
     { org: 'OnlineClaw', role: '产品 · 测试', period: '2026 年初', year: '2026',
-      img: '', bg: '#d9d4c8', desc: '对标 OpenClaw 的云端 Agent',
+      img: 'onlineclaw.jpg', bg: '#6a6a73', desc: '对标 OpenClaw 的云端 Agent',
       pts: [
         '全量功能测试',
         '基于用户使用路径，迭代页面与产品架构',
         '产品上线并产生收入，后因大厂入局停止运营'
       ] },
     { org: 'ViceMe', role: '产品 · 增长', period: '至 2026.06', year: '2026',
-      img: '', bg: '#d9d4c8', desc: '覆盖工作与生活的 AI 助手',
+      img: 'viceme.jpg', bg: '#f0f1ee', desc: '覆盖工作与生活的 AI 助手',
       pts: [
         '以产品经理视角完善产品',
         '按行业设计 Agent 使用场景，如房产中介、牙医',
@@ -31,7 +31,7 @@
         '对接海外博主，达成合作并推广产品'
       ] },
     { org: 'ViralKey', role: '产品 · 增长 · 小团队创业', period: '2026.07 - 2026.08', year: '2026',
-      img: '', bg: '#d9d4c8', desc: '面向海外市场的视频模板站',
+      img: 'viralkey.jpg', bg: '#ecc5b9', desc: '面向海外市场的视频模板站',
       pts: [
         '用提示词工程制作视频音乐、音乐 MV 模板，涵盖 Y2K、美式街头、港风、日系、韩女风',
         '参与市场调研与竞品调研',
@@ -39,12 +39,12 @@
         '联系海外网红合作，投放 Google、Meta 广告'
       ] },
     { org: 'OpenDev', role: 'COO · 黑客松生态运营 · 兼职', period: '2026.06 - 至今', year: '2026',
-      img: '', bg: '#d9d4c8', desc: '为国内大厂与企业提供 AI 算力',
+      img: 'opendev.jpg', bg: '#33292d', desc: '为国内大厂与企业提供 AI 算力',
       pts: [
         '对接黑客松活动，推动算力赞助合作并促成转化'
       ] },
     { org: '星穹方舟', role: '新媒体运营', period: '2026.09 - 2026.12', year: '2026',
-      img: '', bg: '#d9d4c8', desc: 'AI 智能眼镜与智能戒指硬件公司',
+      img: 'xingqiong.jpg', bg: '#f4f4f3', desc: 'AI 智能眼镜与智能戒指硬件公司',
       pts: [
         '发布帖子，招募用户，宣传公司',
         '对接工厂、技术与客户',
@@ -148,9 +148,9 @@
 
   function measure() {
     var r = scene.getBoundingClientRect();
-    var asp = wide.matches ? 0.62 : 1.2;             // 卡片高 / 宽：桌面竖版海报，窄屏横版
-    var hFrac = wide.matches ? 0.62 : 0.38;
-    CH = Math.min(r.height * hFrac, r.width * 0.84 * asp, 360);
+    var asp = 0.6;                                   // 卡片高 / 宽：横版，贴近截图的比例
+    var hFrac = wide.matches ? 0.62 : 0.36;
+    CH = Math.min(r.height * hFrac, r.width * 0.86 * asp, 360);
     CW = CH / asp;
     PL = CH * 0.2;
     R = CH * 2.2;
