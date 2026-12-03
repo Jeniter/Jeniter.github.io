@@ -1,0 +1,118 @@
+/* ---------- 设计变量：以后移植别人的设计，主要改这里 ---------- */
+:root {
+  --bg: #fafaf8;
+  --fg: #16161a;
+  --muted: #6b6b73;
+  --line: #e5e5e0;
+  --accent: #c8553d;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --maxw: 72rem;
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --radius: 14px;
+}
+
+:root[data-theme="dark"] {
+  --bg: #111113;
+  --fg: #f2f2ee;
+  --muted: #9a9aa3;
+  --line: #2a2a2e;
+  --accent: #ef8a72;
+}
+
+/* ---------- 基础 ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background .25s ease, color .25s ease;
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--accent); }
+
+img, video { max-width: 100%; display: block; }
+
+/* ---------- 页头页脚 ---------- */
+.site-header,
+.site-footer {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 1.25rem var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand { font-weight: 700; letter-spacing: -.01em; }
+
+.theme-toggle {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--fg);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: border-color .2s ease, color .2s ease;
+}
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+.site-footer {
+  margin-top: 6rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+/* ---------- 主体 ---------- */
+main {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.hero { padding: clamp(4rem, 14vw, 9rem) 0 3rem; }
+
+.eyebrow {
+  margin: 0 0 1rem;
+  font-family: var(--font-mono);
+  font-size: .8125rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(3rem, 12vw, 8rem);
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+
+.lead {
+  margin: 1.5rem 0 0;
+  max-width: 34rem;
+  font-size: 1.125rem;
+  color: var(--muted);
+}
+
+/* ---------- 区块通用样式，新设计都套这个 ---------- */
+.block { padding: 4rem 0; border-top: 1px solid var(--line); }
+
+/* ---------- 减少动效偏好 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
