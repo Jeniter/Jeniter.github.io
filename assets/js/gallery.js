@@ -1,25 +1,25 @@
 (function () {
   'use strict';
 
-  // 照片放在 assets/photos/，在这里改 title（标题）、sub（副标题，可留空）、halo（切到这张时的光晕色）。
-  // halo 是切到这张照片时背后光晕的颜色，取照片里的主色就行。
+  // 照片放在 assets/photos/。halo 是切到这张时背后光晕的颜色；
+  // pos 是两侧小卡片里取景的水平位置（0 到 100），让脸留在卡片里。
   var PHOTOS = [
-    { src: 'assets/photos/01.jpg', title: '照片 01', sub: '', halo: '#b4ae64' },
-    { src: 'assets/photos/02.jpg', title: '照片 02', sub: '', halo: '#b46467' },
-    { src: 'assets/photos/03.jpg', title: '照片 03', sub: '', halo: '#b9a06e' },
-    { src: 'assets/photos/04.jpg', title: '照片 04', sub: '', halo: '#edaf82' },
-    { src: 'assets/photos/05.jpg', title: '照片 05', sub: '', halo: '#a2b464' },
-    { src: 'assets/photos/06.jpg', title: '照片 06', sub: '', halo: '#9bb3d4' },
-    { src: 'assets/photos/07.jpg', title: '照片 07', sub: '', halo: '#c47f7d' },
-    { src: 'assets/photos/08.jpg', title: '照片 08', sub: '', halo: '#abba5f' },
-    { src: 'assets/photos/09.jpg', title: '照片 09', sub: '', halo: '#d1b49e' },
-    { src: 'assets/photos/10.jpg', title: '照片 10', sub: '', halo: '#acb464' },
-    { src: 'assets/photos/11.jpg', title: '照片 11', sub: '', halo: '#cf6449' },
-    { src: 'assets/photos/12.jpg', title: '照片 12', sub: '', halo: '#d8ad97' },
-    { src: 'assets/photos/13.jpg', title: '照片 13', sub: '', halo: '#c6ab88' },
-    { src: 'assets/photos/14.jpg', title: '照片 14', sub: '', halo: '#98b5ce' },
-    { src: 'assets/photos/15.jpg', title: '照片 15', sub: '', halo: '#638db5' },
-    { src: 'assets/photos/16.jpg', title: '照片 16', sub: '', halo: '#ceac9a' }
+    { src: 'assets/photos/01.jpg', halo: '#dde48b', pos: 35 },
+    { src: 'assets/photos/02.jpg', halo: '#b78f6a', pos: 59 },
+    { src: 'assets/photos/03.jpg', halo: '#c9a98e', pos: 93 },
+    { src: 'assets/photos/04.jpg', halo: '#e6ac89', pos: 47 },
+    { src: 'assets/photos/05.jpg', halo: '#94b464', pos: 39 },
+    { src: 'assets/photos/06.jpg', halo: '#9fb1d1', pos: 49 },
+    { src: 'assets/photos/07.jpg', halo: '#c0957b', pos: 52 },
+    { src: 'assets/photos/08.jpg', halo: '#aeb464', pos: 72 },
+    { src: 'assets/photos/09.jpg', halo: '#d1b69f', pos: 53 },
+    { src: 'assets/photos/10.jpg', halo: '#c0b87d', pos: 59 },
+    { src: 'assets/photos/11.jpg', halo: '#cd684b', pos: 86 },
+    { src: 'assets/photos/12.jpg', halo: '#d2b09d', pos: 44 },
+    { src: 'assets/photos/13.jpg', halo: '#bfa67a', pos: 50 },
+    { src: 'assets/photos/14.jpg', halo: '#96b3cd', pos: 69 },
+    { src: 'assets/photos/15.jpg', halo: '#b47e64', pos: 28 },
+    { src: 'assets/photos/16.jpg', halo: '#b4a264', pos: 70 }
   ];
 
   var DURATION = 950;
@@ -36,9 +36,15 @@
   var disc = rig.querySelector('.disc');
   var wrap = rig.querySelector('.disc-wrap');
   var statusTime = rig.querySelector('.status');
+  var igMedia = document.getElementById('ig-media');
+  var igCount = document.getElementById('ig-count');
+  var igDots = document.getElementById('ig-dots');
+  var igLike = document.getElementById('ig-like');
+  var igLikes = document.getElementById('ig-likes');
   var capTitle = document.getElementById('cap-title');
   var capSub = document.getElementById('cap-sub');
   var capNum = document.getElementById('cap-num');
+  var dots = [];
   var displace = document.querySelector('#liquid feDisplacementMap');
   var cards = [];
   var running = null;
@@ -46,6 +52,13 @@
   var startX = null;
 
   function pad(v) { return (v < 10 ? '0' : '') + v; }
+
+  // 一个照片图层 = 模糊放大的底 + 完整原图
+  function setLayer(layer, src) {
+    var imgs = layer.querySelectorAll('img');
+    imgs[0].src = src;
+    imgs[1].src = src;
+  }
 
   // 第 i 张相对当前这张的位置：负数在左，正数在右。
   // 张数为偶数时正好在对面的那张，沿用它上一次所在的一侧，这样它只是原地淡出。
@@ -78,20 +91,25 @@
     capTitle.textContent = p.title;
     capSub.textContent = p.sub || '';
     capNum.textContent = pad(cur + 1) + ' / ' + pad(n);
+    igCount.textContent = (cur + 1) + '/' + n;
     rig.style.setProperty('--halo', p.halo);
+    dots.forEach(function (d, i) {
+      var k = Math.abs(i - cur);
+      d.className = k === 0 ? 'is-on' : k === 1 ? '' : k === 2 ? 'is-near' : k === 3 ? 'is-far' : 'is-gone';
+    });
   }
 
   // 新照片从来向的一侧以圆盘漫开；边缘的起伏由 SVG 位移滤镜给出，振幅中间大、两头归零
   function reveal(src, side) {
     if (running) running.commit();
     if (reduce || !disc.animate) {
-      shot.src = src;
+      setLayer(shot, src);
       return;
     }
     var at = side > 0 ? '100%' : '0%';
     var done = false;
     var raf = 0;
-    disc.src = src;
+    setLayer(disc, src);
     wrap.classList.add('is-liquid');
 
     var anim = disc.animate(
@@ -114,7 +132,7 @@
       if (done) return;
       done = true;
       cancelAnimationFrame(raf);
-      shot.src = src;
+      setLayer(shot, src);
       anim.cancel();
       wrap.classList.remove('is-liquid');
       if (displace) displace.setAttribute('scale', '0');
@@ -147,6 +165,7 @@
     img.src = p.src;
     img.alt = '';
     img.draggable = false;
+    img.style.objectPosition = (p.pos == null ? 50 : p.pos) + '% 50%';
     b.appendChild(img);
     b.addEventListener('click', function () {
       if (!dragged) goTo(i);
@@ -155,9 +174,48 @@
     cards.push({ el: b, o: null });
   });
 
-  shot.src = PHOTOS[0].src;
+  PHOTOS.forEach(function () {
+    var d = document.createElement('i');
+    igDots.appendChild(d);
+    dots.push(d);
+  });
+
+  setLayer(shot, PHOTOS[0].src);
   layout();
   caption();
+
+  // 点赞：每点一下加一，不会取消；数字存在这个浏览器里，刷新后还在。
+  // 双击照片也算一下，并冒出一个大爱心。
+  var KEY = 'photowall-likes';
+  var likes = 0;
+  try { likes = parseInt(localStorage.getItem(KEY), 10) || 0; } catch (e) {}
+
+  function showLikes(bump) {
+    igLikes.textContent = likes.toLocaleString('en-US');
+    igLike.classList.toggle('is-liked', likes > 0);
+    if (!bump) return;
+    igLikes.classList.remove('bump');
+    igLike.classList.remove('pop');
+    void igLikes.offsetWidth;
+    igLikes.classList.add('bump');
+    igLike.classList.add('pop');
+  }
+  function addLike() {
+    likes += 1;
+    try { localStorage.setItem(KEY, String(likes)); } catch (e) {}
+    showLikes(true);
+  }
+  igLike.addEventListener('click', addLike);
+  igMedia.addEventListener('dblclick', function (e) {
+    addLike();
+    var h = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    h.setAttribute('viewBox', '0 0 24 24');
+    h.setAttribute('class', 'burst');
+    h.innerHTML = '<path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.9 3.6 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.4 0 5.4 3.4 4.2 6.7C19.5 15.9 12 20.5 12 20.5z"/>';
+    igMedia.appendChild(h);
+    setTimeout(function () { h.remove(); }, 900);
+  });
+  showLikes(false);
 
   // 状态栏时间
   function tick() {

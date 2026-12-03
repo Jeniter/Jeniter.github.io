@@ -73,26 +73,52 @@
   z-index: 10;
 }
 .screen {
+  --scr-bg: #fff;
+  --scr-fg: #111;
+  --scr-muted: #8e8e93;
   position: relative;
   width: 100%;
   height: 100%;
   border-radius: calc(var(--u) * 2.75);
   overflow: hidden;
-  background: #000;
+  background: var(--scr-bg);
+  color: var(--scr-fg);
   isolation: isolate;
 }
-.shot,
-.disc {
+:root[data-theme="dark"] .screen {
+  --scr-bg: #151518;
+  --scr-fg: #f2f2ee;
+  --scr-muted: #8a8a93;
+}
+
+/* 照片图层：底下是同一张图放大模糊补满，上面是完整原图，不裁 */
+.layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #111;
+  pointer-events: none;
+}
+.layer .bg {
+  position: absolute;
+  left: -12%;
+  top: -12%;
+  width: 124%;
+  height: 124%;
+  object-fit: cover;
+  filter: blur(calc(var(--u) * 1.1)) saturate(1.15) brightness(.92);
+}
+.layer .fg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   -webkit-user-drag: none;
 }
 .disc { clip-path: circle(0% at 50% 50%); }
 /* 液态边缘：切换期间才给外层套位移滤镜，边缘和画面一起轻微起伏 */
-.disc-wrap { position: absolute; inset: 0; }
+.disc-wrap { position: absolute; inset: 0; pointer-events: none; }
 .disc-wrap.is-liquid { filter: url(#liquid); }
 .island {
   position: absolute;
@@ -110,9 +136,8 @@
   top: 2.5%;
   left: 10%;
   z-index: 5;
-  color: #fff;
+  color: var(--scr-fg);
   font: 600 calc(var(--u) * .8) / 1 var(--font-sans);
-  text-shadow: 0 0 6px rgba(0, 0, 0, .35);
 }
 .home {
   position: absolute;
@@ -122,9 +147,154 @@
   height: calc(var(--u) * .32);
   transform: translateX(-50%);
   border-radius: 99px;
-  background: rgba(255, 255, 255, .85);
+  background: var(--scr-fg);
   z-index: 5;
 }
+
+/* 屏幕里的帖子：头部、照片、圆点、点赞栏，照片区吃掉剩余高度 */
+.ig {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--u) * 3.3) 0 calc(var(--u) * 1.7);
+}
+.ig__head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * .6);
+  height: calc(var(--u) * 2.6);
+  padding: 0 calc(var(--u) * .8);
+}
+.ig__avatar {
+  flex: none;
+  width: calc(var(--u) * 1.9);
+  height: calc(var(--u) * 1.9);
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--line);
+}
+.ig__name { font-size: calc(var(--u) * .85); letter-spacing: -.005em; }
+.ig__more {
+  display: grid;
+  gap: calc(var(--u) * .22);
+  width: calc(var(--u) * .9);
+  margin-left: auto;
+}
+.ig__more i { height: calc(var(--u) * .11); border-radius: 2px; background: currentColor; }
+.ig__more i:last-child { width: 70%; justify-self: end; }
+
+.ig__media {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #111;
+  cursor: pointer;
+}
+.ig__count {
+  position: absolute;
+  top: calc(var(--u) * .5);
+  right: calc(var(--u) * .5);
+  z-index: 3;
+  padding: calc(var(--u) * .15) calc(var(--u) * .5);
+  border-radius: 99px;
+  background: rgba(20, 20, 22, .55);
+  color: #fff;
+  font-size: calc(var(--u) * .6);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+/* 双击照片时冒出来的大爱心 */
+.burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 4;
+  width: calc(var(--u) * 5);
+  height: calc(var(--u) * 5);
+  margin: calc(var(--u) * -2.5) 0 0 calc(var(--u) * -2.5);
+  fill: #fff;
+  filter: drop-shadow(0 calc(var(--u) * .2) calc(var(--u) * .6) rgba(0, 0, 0, .35));
+  pointer-events: none;
+  animation: burst .8s ease-out forwards;
+}
+@keyframes burst {
+  0%   { transform: scale(.3); opacity: 0; }
+  25%  { transform: scale(1.15); opacity: 1; }
+  60%  { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.1) translateY(calc(var(--u) * -1)); opacity: 0; }
+}
+
+/* 圆点：当前点蓝，往外越来越小 */
+.ig__dots {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * .3);
+  height: calc(var(--u) * 1.1);
+}
+.ig__dots i {
+  flex: none;
+  width: calc(var(--u) * .36);
+  height: calc(var(--u) * .36);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--scr-fg) 18%, transparent);
+  transition: width .25s ease, height .25s ease, background .25s ease;
+}
+.ig__dots i.is-on { background: #4f5bd5; }
+.ig__dots i.is-near { width: calc(var(--u) * .3); height: calc(var(--u) * .3); }
+.ig__dots i.is-far  { width: calc(var(--u) * .22); height: calc(var(--u) * .22); }
+.ig__dots i.is-gone { display: none; }
+
+.ig__actions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * .8);
+  height: calc(var(--u) * 1.9);
+  padding: 0 calc(var(--u) * .8);
+}
+.ig__actions svg {
+  display: block;
+  width: calc(var(--u) * 1.45);
+  height: calc(var(--u) * 1.45);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.ig__end { margin-left: auto; }
+.ig__like {
+  display: grid;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.ig__like:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.ig__like.is-liked { color: #ed4956; }
+.ig__like.is-liked svg { fill: currentColor; }
+.ig__like.pop svg { animation: like-pop .35s ease; }
+@keyframes like-pop { 40% { transform: scale(1.3); } }
+
+.ig__likes {
+  flex: none;
+  margin: 0;
+  padding: 0 calc(var(--u) * .8);
+  height: calc(var(--u) * 1.4);
+  font-size: calc(var(--u) * .75);
+  font-weight: 600;
+  line-height: calc(var(--u) * 1.4);
+  font-variant-numeric: tabular-nums;
+}
+.ig__likes b { display: inline-block; font-weight: 700; }
+.ig__likes b.bump { animation: bump .3s ease; }
+@keyframes bump { 40% { transform: translateY(calc(var(--u) * -.25)); } }
 
 /* 两侧卡片：默认躲在手机后面，按相对位置 data-o 滑出 */
 .card {
@@ -214,4 +384,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .card { transition: none; }
+  .burst, .ig__like.pop svg, .ig__likes b.bump { animation: none; }
 }

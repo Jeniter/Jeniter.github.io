@@ -32,10 +32,33 @@
         <div class="rig" id="rig" tabindex="0" role="group" aria-roledescription="carousel" aria-label="照片墙，左右方向键切换">
           <div class="halo" aria-hidden="true"></div>
           <!-- 两侧卡片由 gallery.js 插在这里 -->
-          <div class="phone" aria-hidden="true">
+          <div class="phone">
             <div class="screen">
-              <img class="shot" alt="" draggable="false">
-              <div class="disc-wrap"><img class="disc" alt="" draggable="false"></div>
+              <div class="ig">
+                <header class="ig__head">
+                  <img class="ig__avatar" src="assets/photos/avatar.jpg" alt="" width="40" height="40">
+                  <strong class="ig__name">Jeniter</strong>
+                  <span class="ig__more" aria-hidden="true"><i></i><i></i></span>
+                </header>
+
+                <div class="ig__media" id="ig-media" aria-hidden="true">
+                  <div class="layer shot"><img class="bg" alt="" draggable="false"><img class="fg" alt="" draggable="false"></div>
+                  <div class="disc-wrap"><div class="layer disc"><img class="bg" alt="" draggable="false"><img class="fg" alt="" draggable="false"></div></div>
+                  <span class="ig__count" id="ig-count"></span>
+                </div>
+
+                <div class="ig__dots" id="ig-dots" aria-hidden="true"></div>
+
+                <div class="ig__actions">
+                  <button class="ig__like" id="ig-like" type="button" aria-label="点赞，可以连续点">
+                    <svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.9 3.6 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.4 0 5.4 3.4 4.2 6.7C19.5 15.9 12 20.5 12 20.5z"/></svg>
+                  </button>
+                  <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.4 7.5L3.5 20.5l1.4-4.5A8.5 8.5 0 1 1 20.5 11.6z"/></svg></span>
+                  <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5 21 3z"/></svg></span>
+                  <span class="ig__end" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.5-6 4.5v-17z"/></svg></span>
+                </div>
+                <p class="ig__likes" aria-live="polite"><b id="ig-likes">0</b> 次赞</p>
+              </div>
               <span class="island"></span>
               <span class="status"></span>
               <span class="home"></span>
