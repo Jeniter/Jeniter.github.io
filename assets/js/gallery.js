@@ -1,17 +1,25 @@
 (function () {
   'use strict';
 
-  // 换成你自己的照片：图片放进 assets/photos/，然后改这里的 src / title / sub / halo。
+  // 照片放在 assets/photos/，在这里改 title（标题）、sub（副标题，可留空）、halo（切到这张时的光晕色）。
   // halo 是切到这张照片时背后光晕的颜色，取照片里的主色就行。
   var PHOTOS = [
-    { src: 'assets/photos/01.svg', title: '照片 01', sub: '占位图，待替换', halo: '#f2a47a' },
-    { src: 'assets/photos/02.svg', title: '照片 02', sub: '占位图，待替换', halo: '#7fb7d1' },
-    { src: 'assets/photos/03.svg', title: '照片 03', sub: '占位图，待替换', halo: '#e59ab0' },
-    { src: 'assets/photos/04.svg', title: '照片 04', sub: '占位图，待替换', halo: '#a9c77a' },
-    { src: 'assets/photos/05.svg', title: '照片 05', sub: '占位图，待替换', halo: '#9a8ad6' },
-    { src: 'assets/photos/06.svg', title: '照片 06', sub: '占位图，待替换', halo: '#f3b84a' },
-    { src: 'assets/photos/07.svg', title: '照片 07', sub: '占位图，待替换', halo: '#5fb3ae' },
-    { src: 'assets/photos/08.svg', title: '照片 08', sub: '占位图，待替换', halo: '#c98f7b' }
+    { src: 'assets/photos/01.jpg', title: '照片 01', sub: '', halo: '#b4ae64' },
+    { src: 'assets/photos/02.jpg', title: '照片 02', sub: '', halo: '#b46467' },
+    { src: 'assets/photos/03.jpg', title: '照片 03', sub: '', halo: '#b9a06e' },
+    { src: 'assets/photos/04.jpg', title: '照片 04', sub: '', halo: '#edaf82' },
+    { src: 'assets/photos/05.jpg', title: '照片 05', sub: '', halo: '#a2b464' },
+    { src: 'assets/photos/06.jpg', title: '照片 06', sub: '', halo: '#9bb3d4' },
+    { src: 'assets/photos/07.jpg', title: '照片 07', sub: '', halo: '#c47f7d' },
+    { src: 'assets/photos/08.jpg', title: '照片 08', sub: '', halo: '#abba5f' },
+    { src: 'assets/photos/09.jpg', title: '照片 09', sub: '', halo: '#d1b49e' },
+    { src: 'assets/photos/10.jpg', title: '照片 10', sub: '', halo: '#acb464' },
+    { src: 'assets/photos/11.jpg', title: '照片 11', sub: '', halo: '#cf6449' },
+    { src: 'assets/photos/12.jpg', title: '照片 12', sub: '', halo: '#d8ad97' },
+    { src: 'assets/photos/13.jpg', title: '照片 13', sub: '', halo: '#c6ab88' },
+    { src: 'assets/photos/14.jpg', title: '照片 14', sub: '', halo: '#98b5ce' },
+    { src: 'assets/photos/15.jpg', title: '照片 15', sub: '', halo: '#638db5' },
+    { src: 'assets/photos/16.jpg', title: '照片 16', sub: '', halo: '#ceac9a' }
   ];
 
   var DURATION = 950;
@@ -68,7 +76,7 @@
   function caption() {
     var p = PHOTOS[cur];
     capTitle.textContent = p.title;
-    capSub.textContent = p.sub;
+    capSub.textContent = p.sub || '';
     capNum.textContent = pad(cur + 1) + ' / ' + pad(n);
     rig.style.setProperty('--halo', p.halo);
   }
